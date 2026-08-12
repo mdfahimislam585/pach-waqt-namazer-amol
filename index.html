@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>পাঁচ ওয়াক্ত নামাজের আমল</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Bengali","Noto Sans",Arial,sans-serif;background:#f5f7f2;color:#17221d}
+.app{max-width:520px;margin:auto;min-height:100vh;background:#f5f7f2;padding-bottom:82px}
+header{padding:22px 18px 10px;text-align:center}
+.logo{font-size:42px}.title{font-size:24px;font-weight:800}.sub{color:#64736b;font-size:14px;margin-top:5px}
+.card{background:#fff;border-radius:20px;margin:12px 16px;padding:17px;box-shadow:0 3px 14px #0000000c}
+.progress-wrap{display:flex;align-items:center;gap:16px}.circle{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#1eaa67 var(--p),#e5ebe7 0);position:relative}.circle:after{content:"";width:64px;height:64px;background:#fff;border-radius:50%;position:absolute}.circle b{position:relative;z-index:1;font-size:18px}.bar{height:9px;background:#e6ebe8;border-radius:99px;overflow:hidden;margin-top:10px}.fill{height:100%;background:#1eaa67;border-radius:99px;transition:.2s}
+h2{font-size:18px;margin:0 0 12px}.prayer{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #edf0ee}.prayer:last-child{border-bottom:0}.pname{font-weight:700}.count{font-size:13px;color:#68766f}.btn{border:0;background:#1eaa67;color:#fff;border-radius:13px;padding:10px 14px;font-weight:700}.btn.light{background:#eaf6ef;color:#157b4a}.challenge{background:#eaf7ef;border:1px solid #cdebd9}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid #e4e9e6;padding:7px 5px calc(7px + env(safe-area-inset-bottom));z-index:5}.nav button{border:0;background:none;color:#718078;font-size:11px;padding:6px 2px}.nav button.active{color:#15945a;font-weight:800}.nav span{display:block;font-size:21px;margin-bottom:2px}.screen{display:none}.screen.active{display:block}
+.check{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid #edf0ee}.check input{width:23px;height:23px;accent-color:#1eaa67}.check.done span{text-decoration:line-through;color:#8a968f}.dua{padding:15px 0;border-bottom:1px solid #edf0ee}.dua:last-child{border:0}.arabic{font-size:22px;line-height:1.9;text-align:right}.meaning{color:#59675f;margin-top:8px;font-size:14px}.setting{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #edf0ee}.setting:last-child{border:0}
+input[type=checkbox].toggle{appearance:none;width:48px;height:27px;background:#ccd5d0;border-radius:99px;position:relative}.toggle:after{content:"";position:absolute;width:21px;height:21px;top:3px;left:4px;background:#fff;border-radius:50%;transition:.2s}.toggle:checked{background:#1eaa67}.toggle:checked:after{left:23px}
+.small{font-size:12px;color:#78857e}.back{margin-bottom:8px}.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="home" class="screen active">
+    <header><div class="logo">🕌</div><div class="title">পাঁচ ওয়াক্ত নামাজের আমল</div><div class="sub">আজকের আমল সম্পন্ন করুন 🤍</div></header>
+    <div class="card">
+      <h2>📊 আজকের অগ্রগতি</h2>
+      <div class="progress-wrap"><div class="circle" id="circle"><b id="percent">0%</b></div><div style="flex:1"><b id="doneText">0 / 15 আমল</b><div class="bar"><div class="fill" id="mainFill" style="width:0%"></div></div><div class="small" style="margin-top:7px">ছোট ছোট আমল, প্রতিদিনের অভ্যাস</div></div></div>
+    </div>
+    <div class="card"><h2>🕌 পাঁচ ওয়াক্ত</h2><div id="prayers"></div></div>
+    <div class="card challenge"><h2>⭐ আজকের Challenge</h2><div style="font-size:16px;font-weight:700">আজ আল্লাহর স্মরণে কিছু সময় রাখুন</div><p class="small">আপনার নির্ধারিত আমলগুলো সম্পন্ন করে আজকের লক্ষ্য পূরণ করুন।</p><button class="btn" onclick="show('amal')">আমল শুরু করুন →</button></div>
+  </div>
+
+  <div id="amal" class="screen">
+    <header><div class="title">☑️ আমল Checklist</div><div class="sub">আজকের আমলগুলো টিক দিন</div></header>
+    <div class="card"><div id="amalList"></div></div>
+  </div>
+
+  <div id="progress" class="screen">
+    <header><div class="title">📊 আমার অগ্রগতি</div><div class="sub">আপনার দৈনিক অগ্রগতি</div></header>
+    <div class="card"><h2>🔥 আজকের Streak</h2><div style="font-size:30px;font-weight:800">0 দিন</div><div class="small">এই প্রথম দিন থেকেই শুরু করুন ইনশাআল্লাহ।</div></div>
+    <div class="card"><h2>আজ</h2><div class="bar"><div class="fill" id="progressFill" style="width:0%"></div></div><div id="progressLabel" style="margin-top:8px;font-weight:700">0%</div></div>
+    <div class="card"><h2>🏆 লক্ষ্য</h2><p>🥉 ৭ দিনের ধারাবাহিকতা</p><p>🥈 ১৪ দিনের ধারাবাহিকতা</p><p>🥇 ৩০ দিনের ধারাবাহিকতা</p></div>
+  </div>
+
+  <div id="dua" class="screen">
+    <header><div class="title">🤲 দোয়া ও যিকির</div><div class="sub">নির্ভরযোগ্য সূত্রসহ আমল সংরক্ষণ করুন</div></header>
+    <div class="card">
+      <div class="dua"><b>📿 ইস্তিগফার</b><div class="arabic">أَسْتَغْفِرُ اللَّهَ</div><div class="meaning">অর্থ: আমি আল্লাহর কাছে ক্ষমা প্রার্থনা করছি।</div></div>
+      <div class="dua"><b>❤️ দরুদ</b><div class="meaning">দরুদ শরিফ পড়ার অভ্যাস করুন। নির্দিষ্ট বর্ণনা/ফজিলত প্রকাশের আগে সূত্র যাচাই করুন।</div></div>
+      <div class="dua"><b>📖 কুরআন</b><div class="meaning">প্রতিদিন অল্প হলেও কুরআন তেলাওয়াত ও অর্থ বোঝার চেষ্টা করুন।</div></div>
+    </div>
+  </div>
+
+  <div id="settings" class="screen">
+    <header><div class="title">⚙️ সেটিংস</div><div class="sub">অ্যাপের পছন্দ পরিবর্তন করুন</div></header>
+    <div class="card">
+      <div class="setting"><div><b>🔔 Reminder</b><div class="small">পরে Telegram Reminder যুক্ত করা যাবে</div></div><input class="toggle" type="checkbox"></div>
+      <div class="setting"><div><b>🌙 Dark Mode</b></div><input id="dark" class="toggle" type="checkbox" onchange="document.body.style.background=this.checked?'#111815':'#f5f7f2'"></div>
+      <div class="setting"><div><b>📢 Telegram Channel</b><div class="small">আপনার চ্যানেলের লিংক এখানে বসাতে হবে</div></div><button class="btn light" onclick="alert('এখানে আপনার Telegram Channel-এর লিংক বসানো হবে।')">যাব</button></div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button class="active" onclick="show('home',this)"><span>🏠</span>হোম</button>
+    <button onclick="show('amal',this)"><span>☑️</span>আমল</button>
+    <button onclick="show('progress',this)"><span>📊</span>Progress</button>
+    <button onclick="show('dua',this)"><span>🤲</span>দোয়া</button>
+    <button onclick="show('settings',this)"><span>⚙️</span>সেটিংস</button>
+  </nav>
+</div>
+<script>
+const key='pwa_amol_v1';
+const prayers=[['🌅','ফজর'],['☀️','জোহর'],['🌤️','আসর'],['🌇','মাগরিব'],['🌙','এশা']];
+const amals=['নামাজ আদায় করেছি','আয়াতুল কুরসি','কুরআন তেলাওয়াত','ইস্তিগফার','দোয়া'];
+let state=JSON.parse(localStorage.getItem(key)||'{}');
+state.done=state.done||{};
+function save(){localStorage.setItem(key,JSON.stringify(state)); update();}
+function show(id,btn){
+ document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+ if(btn) btn.classList.add('active'); else document.querySelector('.nav button').classList.add('active');
+ if(id==='amal') renderAmal();
+}
+function renderPrayers(){
+ document.getElementById('prayers').innerHTML=prayers.map((p,i)=>`<div class="prayer"><div><span style="font-size:25px">${p[0]}</span> <span class="pname">${p[1]}</span></div><button class="btn light" onclick="show('amal')">আমল →</button></div>`).join('');
+}
+function renderAmal(){
+ document.getElementById('amalList').innerHTML=amals.map((a,i)=>{let d=!!state.done[i];return `<label class="check ${d?'done':''}"><input type="checkbox" ${d?'checked':''} onchange="state.done[${i}]=this.checked;save();renderAmal()"><span>${a}</span></label>`}).join('');
+}
+function update(){
+ const total=amals.length, done=Object.values(state.done).filter(Boolean).length, pct=Math.round(done/total*100);
+ document.getElementById('percent').textContent=pct+'%';document.getElementById('doneText').textContent=`${done} / ${total} আমল`;
+ document.getElementById('mainFill').style.width=pct+'%';document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressLabel').textContent=pct+'%';
+ document.getElementById('circle').style.setProperty('--p',pct+'%'); renderAmal();
+}
+renderPrayers(); update();
+</script>
+</body>
+</html>
